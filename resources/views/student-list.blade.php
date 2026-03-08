@@ -44,9 +44,10 @@
                                 <td>{{ $student->phone }}</td>
                                 <td>{{ $student->address }}</td>
                                 <td>
-                                    <a href="{{ url('edit-student/' . $student->id) }}">
+                                    <a href="{{ url('edit-student/' . $student->id) }}" onclick="return confirm('Are you sure you want to edit this student?')">
                                         <i class="bi bi-pencil-square text-success"></i></a>
-                                    <i class="bi bi-trash text-danger"></i>
+                                    <a href="{{ url('delete-student/' . $student->id) }}" onclick="return confirm('Are you sure you want to delete this student?')">
+                                        <i class="bi bi-trash text-danger"></i></a>
                                 </td>
                             </tr>
                         @endforeach

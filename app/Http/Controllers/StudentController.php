@@ -73,4 +73,12 @@ class StudentController extends Controller
 
         return redirect('/student-list')->with('success', 'Student updated successfully!');
     }
+
+    public function deleteStudent($id)
+    {
+        $student = Student::findOrFail($id);
+        $student->delete();
+
+        return redirect('/student-list')->with('success', 'Student deleted successfully!');
+    }
 }

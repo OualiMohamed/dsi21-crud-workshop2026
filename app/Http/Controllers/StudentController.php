@@ -45,4 +45,32 @@ class StudentController extends Controller
 
         return redirect('/student-list')->with('success', 'Student added successfully!');
     }
+
+    public function editStudent($id)
+    {
+        $student = Student::findOrFail($id);
+        return view('edit-student', compact('student'));
+    }
+
+    public function updateStudent(Request $request, $id)
+    {
+        // Validate the incoming request data
+        $request->validate([
+            'ncin' => 'required|max:8',
+            'name' => 'required|max:255',
+            'email' => 'required|email',
+            'phone' => 'required|string|max:20',
+            'address' => 'required|string|max:255',
+        ]);
+
+        $student = Student::findOrFail($id);
+        $student->ncin = $request->ncin;
+        $student->name = $request->name;
+        $student->email = $request->email;
+        $student->phone = $request->phone;
+        $student->address = $request->address;
+        $student->save();
+
+        return redirect('/student-list')->with('success', 'Student updated successfully!');
+    }
 }

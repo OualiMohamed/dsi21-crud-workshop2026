@@ -17,7 +17,13 @@
         <div class="row">
             <div class="col-md-12">
                 <h2>Student List</h2>
-                <a class="btn btn-primary" href="{{ url('add-student') }}"><i class="bi bi-plus-circle"></i> Add Student</a>
+                @if (session('success'))
+                    <div class="alert alert-success" role="alert">
+                        {{ session('success') }}
+                    </div>
+                @endif
+                <a class="btn btn-primary" href="{{ url('add-student') }}"><i class="bi bi-plus-circle"></i> Add
+                    Student</a>
                 <table class="table mt-3">
                     <thead>
                         <tr>

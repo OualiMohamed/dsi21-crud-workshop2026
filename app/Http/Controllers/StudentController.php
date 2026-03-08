@@ -34,6 +34,6 @@ class StudentController extends Controller
         $student->address = $address;
         $student->save();
 
-        return redirect('/student-list');
+        return redirect('/student-list')->with('success', 'Student added successfully!');
     }
 }

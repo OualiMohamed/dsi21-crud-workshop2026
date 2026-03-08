@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('students', function (Blueprint $table) {
             $table->id();
+            $table->string('ncin', 8)->unique();
+            $table->string('name', 100);
+            $table->string('email', 150)->unique();
+            $table->string('phone', 20)->nullable();
+            $table->string('address', 255)->nullable();
             $table->timestamps();
         });
     }

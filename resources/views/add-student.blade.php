@@ -23,23 +23,38 @@
                     @csrf
                     <div class="mb-3">
                         <label for="ncin">NCIN</label>
-                        <input type="text" class="form-control" id="ncin" name="ncin" placeholder="Enter NCIN">
+                        <input type="text" class="form-control" id="ncin" value="{{ old('ncin') }}" name="ncin" placeholder="Enter NCIN">
+                        @error('ncin')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
                     </div>
                     <div class="mb-3">
                         <label for="name">Name</label>
-                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter Name">
+                        <input type="text" class="form-control" id="name" value="{{ old('name') }}" name="name" placeholder="Enter Name">
+                        @error('name')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
                     </div>
                     <div class="mb-3">
                         <label for="email">Email</label>
-                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter Email">
+                        <input type="email" class="form-control" id="email" value="{{ old('email') }}" name="email" placeholder="Enter Email">
+                        @error('email')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
                     </div>
                     <div class="mb-3">
                         <label for="phone">Phone</label>
-                        <input type="text" class="form-control" id="phone" name="phone" placeholder="Enter Phone">
+                        <input type="text" class="form-control" id="phone" value="{{ old('phone') }}" name="phone" placeholder="Enter Phone">
+                        @error('phone')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
                     </div>
                     <div class="mb-3">
                         <label for="address">Address</label>
-                        <textarea class="form-control" id="address" name="address" rows="3" placeholder="Enter Address"></textarea>
+                        <textarea class="form-control" id="address" name="address" rows="3" placeholder="Enter Address">{{ old('address') }}</textarea>
+                        @error('address')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
                     </div>
                     <button type="submit" class="btn btn-primary">Add Student</button>
                 </form>

@@ -20,6 +20,15 @@ class StudentController extends Controller
 
     public function saveStudent(Request $request)
     {
+        // Validate the incoming request data
+        $request->validate([
+            'ncin' => 'required|max:8|unique:students,ncin',
+            'name' => 'required|max:255',
+            'email' => 'required|email|unique:students,email',
+            'phone' => 'required|string|max:20',
+            'address' => 'required|string|max:255',
+        ]);
+
         $ncin = $request->ncin;
         $name = $request->name;
         $email = $request->email;
